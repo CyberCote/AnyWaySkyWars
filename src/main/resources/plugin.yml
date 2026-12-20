@@ -1,0 +1,14 @@
+name: AnyWaySkyWars
+version: 1.0
+main: ru.anyway.sw.AnyWaySkyWars
+api-version: "1.20"
+description: AnyWay SkyWars - острова, клетки, сундуки, наборы через НПС
+commands:
+  sw:
+    description: Команды AnyWay SkyWars
+    usage: /sw <join|leave|...>
+    aliases: [skywars]
+permissions:
+  anyway.admin:
+    description: Администрирование AnyWay
+    default: op

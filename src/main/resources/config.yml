@@ -1,0 +1,155 @@
+# ===================== AnyWay SkyWars =====================
+# После правок: /sw reload
+
+server-name: "AnyWay"
+
+# Минимум игроков для запуска таймера
+min-players: 2
+# Таймер, если игроков набралось не все (сек)
+countdown: 60
+# Таймер, если зашли все (сек)
+countdown-full: 10
+# Сколько секунд игроки сидят в клетках после старта
+cage-delay: 10
+# Материал клетки
+cage-block: LIGHT_BLUE_STAINED_GLASS
+# Сколько секунд после победы до возврата игроков
+end-delay: 10
+# Если игрок пролетел столько блоков вниз и под ним пустота - он умирает сразу
+void-fall-distance: 10
+# Сундуки ближе этого расстояния (блоков) к спавну острова считаются "островными", остальные - центральные
+# (используется только командой /sw chest scan)
+island-radius: 14
+
+# Через сколько секунд после открытия клеток пополняются сундуки
+refill-times: [180, 360]
+
+# Эффекты НПС
+npc:
+  particles: true
+  look-at-players: true
+
+# Набор по умолчанию (ключ из раздела kits)
+default-kit: warrior
+
+# Наборы (выбираются у НПС "Наборы" или предметом в лобби).
+# Формат предмета: "ПРЕДМЕТ:КОЛИЧЕСТВО [зачарование=уровень,...]". Броня надевается автоматически.
+kits:
+  warrior:
+    name: "&cВоин"
+    icon: IRON_SWORD
+    desc: ["&7Каменный меч и кожаная броня"]
+    items:
+      - "STONE_SWORD:1"
+      - "LEATHER_HELMET:1"
+      - "LEATHER_CHESTPLATE:1"
+      - "COOKED_BEEF:8"
+  archer:
+    name: "&aЛучник"
+    icon: BOW
+    desc: ["&7Лук со стрелами"]
+    items:
+      - "WOODEN_SWORD:1"
+      - "BOW:1"
+      - "ARROW:16"
+      - "LEATHER_BOOTS:1"
+      - "COOKED_BEEF:8"
+  builder:
+    name: "&eСтроитель"
+    icon: COBBLESTONE
+    desc: ["&7Много блоков для мостов"]
+    items:
+      - "WOODEN_SWORD:1"
+      - "COBBLESTONE:64"
+      - "OAK_PLANKS:32"
+      - "WOODEN_PICKAXE:1"
+      - "COOKED_BEEF:8"
+  miner:
+    name: "&6Шахтёр"
+    icon: IRON_PICKAXE
+    desc: ["&7Быстрая кирка и топор"]
+    items:
+      - "WOODEN_SWORD:1"
+      - "STONE_PICKAXE:1 efficiency=2"
+      - "STONE_AXE:1 efficiency=1"
+      - "COBBLESTONE:32"
+      - "COOKED_BEEF:8"
+  tank:
+    name: "&9Танк"
+    icon: CHAINMAIL_CHESTPLATE
+    desc: ["&7Кольчуга и золотое яблоко"]
+    items:
+      - "WOODEN_SWORD:1"
+      - "CHAINMAIL_HELMET:1"
+      - "CHAINMAIL_CHESTPLATE:1"
+      - "GOLDEN_APPLE:1"
+  enderman:
+    name: "&5Эндермен"
+    icon: ENDER_PEARL
+    desc: ["&7Две эндер-жемчужины"]
+    items:
+      - "WOODEN_SWORD:1"
+      - "ENDER_PEARL:2"
+      - "COBBLESTONE:16"
+      - "COOKED_BEEF:8"
+
+# Лут сундуков. Формат: "ПРЕДМЕТ:МИН-МАКС ВЕС [зачарование=уровень,...]"
+# Чем больше вес, тем чаще выпадает предмет.
+chests:
+  island:
+    min-items: 6
+    max-items: 9
+    loot:
+      - "STONE_SWORD:1 10"
+      - "IRON_SWORD:1 3"
+      - "COBBLESTONE:24-48 20"
+      - "OAK_PLANKS:16-32 14"
+      - "LEATHER_HELMET:1 6"
+      - "LEATHER_CHESTPLATE:1 6"
+      - "LEATHER_LEGGINGS:1 6"
+      - "LEATHER_BOOTS:1 6"
+      - "CHAINMAIL_CHESTPLATE:1 2"
+      - "IRON_HELMET:1 2"
+      - "COOKED_BEEF:4-8 12"
+      - "APPLE:2-4 6"
+      - "GOLDEN_APPLE:1 3"
+      - "SNOWBALL:8-16 6"
+      - "FISHING_ROD:1 4"
+      - "BOW:1 4"
+      - "ARROW:8-16 6"
+      - "WATER_BUCKET:1 5"
+      - "LAVA_BUCKET:1 3"
+      - "STONE_PICKAXE:1 5"
+      - "STONE_AXE:1 3"
+      - "ENDER_PEARL:1 2"
+      - "TNT:2-4 2"
+      - "FLINT_AND_STEEL:1 2"
+  mid:
+    min-items: 9
+    max-items: 13
+    loot:
+      - "DIAMOND_SWORD:1 3"
+      - "IRON_SWORD:1 8"
+      - "IRON_SWORD:1 3 sharpness=1"
+      - "DIAMOND_HELMET:1 2"
+      - "DIAMOND_CHESTPLATE:1 2"
+      - "DIAMOND_LEGGINGS:1 2"
+      - "DIAMOND_BOOTS:1 2"
+      - "IRON_HELMET:1 6"
+      - "IRON_CHESTPLATE:1 6"
+      - "IRON_LEGGINGS:1 6"
+      - "IRON_BOOTS:1 6"
+      - "GOLDEN_APPLE:2-3 8"
+      - "ENDER_PEARL:1-2 6"
+      - "TNT:3-6 5"
+      - "BOW:1 4 power=1"
+      - "ARROW:16-24 8"
+      - "WATER_BUCKET:1 6"
+      - "LAVA_BUCKET:1 5"
+      - "COBBLESTONE:32-64 14"
+      - "OBSIDIAN:4-8 3"
+      - "COOKED_BEEF:8-12 10"
+      - "EXPERIENCE_BOTTLE:8-16 4"
+      - "DIAMOND_PICKAXE:1 2"
+      - "IRON_PICKAXE:1 6 efficiency=1"
+      - "FISHING_ROD:1 4"
